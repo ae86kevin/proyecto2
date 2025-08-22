@@ -1,12 +1,11 @@
 from abc import ABC, abstractmethod
 
 class Producto(ABC):
-    def __str__(self, idproducto: int, nombre: str, precio: float, idcategoria):
+    def __init__(self, idproducto: int, nombre: str, precio: float, idcategoria: str):
         self.idproducto = idproducto
         self.nombre = nombre
         self.precio = precio
         self.idcategoria = idcategoria
-
 
 
     @abstractmethod
@@ -24,9 +23,9 @@ class Producto(ABC):
 
 
 class Inventario(ABC):
-    def __init__(self, producto: Producto, stockinicial):
+    def __init__(self, producto: Producto, stockinicia: int):
         self.producto = producto
-        self.stock = stockinicial
+        self.stock = stockinicia
         self.totalventas = 0
 
     @abstractmethod
@@ -38,22 +37,55 @@ class Inventario(ABC):
         pass
 
     def __str__(self):
-        return f"{self._producto} Stock: {self._stock} Ventas: {self._total_ventas}"
+        return f"{self.producto} stock: {self.stock} ventas: {self.totalventas}"
+
+class RegistroInvetario(Inventario):
+
+    def desminuirStock(self, cantidad: int):
+        if cantidad < self.stock:
+            self.stock -= cantidad
+            self.totalventas -= cantidad
+        else:
+            print("No se puedo desminuir stock")
+
+    def aumentarStock(self, cantidad: int):
+        self.stock += cantidad
+
+
+class ventas:
+    def __init__(self):
+        self.historial={}
 
 
 
 
-while True:
-    print("\nManejo de productos")
-    print("1. Ingresar nuevo producto")
-    print("2. Mostrar inventario")
-    print("3. Aumentar stock")
-    print("4. Disminuir stock (venta)")
-    print("5. Salir")
+def MenuPrincipa():
+    producto = {}
+    inventario = {}
+    ventas={}
 
-    opcion = input("Seleccione una opción: ")
+    seleccion = "0"
+    while True:
+        print("\nAdministracion de productos")
+        print("1. Ingresar nuevo producto")
+        print("2. Mostrar inventario")
+        print("3. Aumentar stock")
+        print("4. Disminuir stock (venta)")
+        print("5. Mostrar historial de ventas")
+        print("6. Salir")
 
-    match opcion:
-        case "1":
+        seleccion = input("seleccione una opcion ")
+
+        match seleccion:
+            case "1":
+                idproducto = int(input("ingresa un producto: "))
+                nombre = input("ingresa un nombre: ")
+                precio = float(input("ingresa un precio: "))
+                stock=int(input("ingresa un stock: "))
+
+
+
+
+
 
 
